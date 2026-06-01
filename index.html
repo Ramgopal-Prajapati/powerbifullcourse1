@@ -1,0 +1,1230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Power BI Full Course — Power Query, DAX, Charts & 50+ Interview Q&A</title>
+<meta name="description" content="Complete Power BI course in English. Learn Power Query (ETL), DAX formulas with parameters, every chart type with real SalesData examples, and 50+ interview Q&A." />
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: { sans: ['Inter','system-ui','sans-serif'], mono: ['JetBrains Mono','monospace'] },
+        colors: {
+          ink:    { 50:'#f8fafc',100:'#f1f5f9',200:'#e2e8f0',300:'#cbd5e1',400:'#94a3b8',500:'#64748b',600:'#475569',700:'#334155',800:'#1e293b',900:'#0f172a',950:'#020617' },
+          brand:  { 50:'#fff8eb',100:'#feedc7',200:'#fdda8a',300:'#fcc14d',400:'#fba724',500:'#f59e0b',600:'#d97706',700:'#b45309',800:'#92400e',900:'#78350f' },
+          blue2:  { 500:'#3b82f6', 600:'#2563eb' },
+          green2: { 500:'#10b981', 600:'#059669' },
+          pink2:  { 500:'#ec4899', 600:'#db2777' },
+          violet2:{ 500:'#8b5cf6', 600:'#7c3aed' },
+        },
+        animation: {
+          'fade-in':   'fadeIn .7s ease-out both',
+          'fade-up':   'fadeUp .8s ease-out both',
+          'scale-in':  'scaleIn .6s cubic-bezier(.2,.8,.2,1) both',
+          'float':     'float 6s ease-in-out infinite',
+          'float-slow':'float 10s ease-in-out infinite',
+          'spin-slow': 'spin 18s linear infinite',
+          'pulse-soft':'pulseSoft 3s ease-in-out infinite',
+          'shimmer':   'shimmer 2.5s linear infinite',
+          'marquee':   'marquee 30s linear infinite',
+          'gradient':  'gradient 12s ease infinite',
+          'pop':       'pop .3s ease-out both',
+        },
+        keyframes: {
+          fadeIn:  { '0%':{opacity:0}, '100%':{opacity:1} },
+          fadeUp:  { '0%':{opacity:0,transform:'translateY(24px)'}, '100%':{opacity:1,transform:'translateY(0)'} },
+          scaleIn: { '0%':{opacity:0,transform:'scale(.92)'}, '100%':{opacity:1,transform:'scale(1)'} },
+          float:   { '0%,100%':{transform:'translateY(0)'}, '50%':{transform:'translateY(-18px)'} },
+          pulseSoft:{ '0%,100%':{opacity:.55}, '50%':{opacity:1} },
+          shimmer: { '0%':{backgroundPosition:'-200% 0'}, '100%':{backgroundPosition:'200% 0'} },
+          marquee: { '0%':{transform:'translateX(0)'}, '100%':{transform:'translateX(-50%)'} },
+          gradient:{ '0%,100%':{backgroundPosition:'0% 50%'}, '50%':{backgroundPosition:'100% 50%'} },
+          pop:     { '0%':{transform:'scale(.9)',opacity:0},'100%':{transform:'scale(1)',opacity:1} },
+        }
+      }
+    }
+  }
+</script>
+
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; font-size: 14.5px; line-height: 1.6; background: #fbfaf7; color: #0f172a; }
+  @media (min-width: 768px){ body { font-size: 15px; } }
+
+  /* Animated background blobs */
+  .bg-aurora{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;}
+  .blob{position:absolute;border-radius:9999px;filter:blur(80px);opacity:.45;}
+  .b1{width:520px;height:520px;background:#f59e0b;top:-180px;left:-120px;animation:float 12s ease-in-out infinite;}
+  .b2{width:480px;height:480px;background:#3b82f6;top:30%;right:-160px;animation:float 14s ease-in-out infinite reverse;}
+  .b3{width:440px;height:440px;background:#ec4899;bottom:-140px;left:30%;animation:float 16s ease-in-out infinite;}
+
+  .gradient-text{background:linear-gradient(90deg,#f59e0b,#ec4899,#8b5cf6,#3b82f6,#f59e0b);background-size:300% 300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gradient 10s ease infinite;}
+  .gradient-bg{background:linear-gradient(135deg,#f59e0b 0%,#ec4899 50%,#8b5cf6 100%);background-size:200% 200%;animation:gradient 10s ease infinite;}
+
+  .glass{background:rgba(255,255,255,.7);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);}
+  .card{background:#fff;border:1px solid #eef0f4;border-radius:16px;transition:transform .25s, box-shadow .25s, border-color .25s;}
+  .card:hover{transform:translateY(-4px);box-shadow:0 20px 40px -20px rgba(15,23,42,.18);border-color:#fcc14d;}
+
+  .chip{display:inline-flex;align-items:center;gap:.35rem;padding:.25rem .6rem;border-radius:9999px;font-size:.7rem;font-weight:600;background:#fff8eb;color:#92400e;border:1px solid #fde6b4;}
+
+  .code{font-family:'JetBrains Mono',monospace;font-size:.78rem;background:#0f172a;color:#fde68a;padding:.85rem 1rem;border-radius:.6rem;overflow-x:auto;display:block;white-space:pre;line-height:1.55;border:1px solid #1e293b;}
+  .code .kw{color:#f472b6;} .code .fn{color:#7dd3fc;} .code .num{color:#fbbf24;} .code .str{color:#86efac;} .code .cm{color:#64748b;font-style:italic;}
+
+  .kbd{font-family:'JetBrains Mono',monospace;font-size:.72rem;padding:.1rem .45rem;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:.3rem;color:#0f172a;}
+
+  /* Reveal on scroll */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1);}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  /* Marquee */
+  .marquee{display:flex;gap:2.5rem;animation:marquee 30s linear infinite;width:max-content;}
+  .marquee:hover{animation-play-state:paused;}
+
+  /* Buttons */
+  .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.65rem 1.1rem;border-radius:12px;font-weight:600;font-size:.875rem;transition:transform .2s, box-shadow .2s, background .2s;}
+  .btn-primary{background:#0f172a;color:#fff;}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 28px -10px rgba(15,23,42,.55);background:#1e293b;}
+  .btn-ghost{background:#fff;color:#0f172a;border:1px solid #e2e8f0;}
+  .btn-ghost:hover{background:#f8fafc;border-color:#fcc14d;}
+
+  /* Tab */
+  .tab-btn{padding:.45rem 1rem;border-radius:9999px;font-size:.78rem;font-weight:600;border:1px solid #e2e8f0;background:#fff;color:#475569;cursor:pointer;transition:all .2s;}
+  .tab-btn.active{background:#0f172a;color:#fff;border-color:#0f172a;}
+  .tab-btn:hover:not(.active){border-color:#f59e0b;color:#92400e;}
+
+  details summary{list-style:none;cursor:pointer;}
+  details summary::-webkit-details-marker{display:none;}
+  details[open] .chev{transform:rotate(90deg);}
+  .chev{transition:transform .25s;}
+
+  /* Mini chart svgs hover */
+  .mini:hover svg{transform:scale(1.04);}
+  .mini svg{transition:transform .35s ease;}
+
+  /* Shimmer for hero badge */
+  .shimmer{background:linear-gradient(90deg,#fde68a 0%,#fff7ed 50%,#fde68a 100%);background-size:200% 100%;animation:shimmer 2.5s linear infinite;}
+
+  /* Numbered list step */
+  .step-dot{width:28px;height:28px;border-radius:9999px;display:grid;place-items:center;font-weight:800;font-size:.75rem;color:#fff;background:linear-gradient(135deg,#f59e0b,#ec4899);}
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar{width:10px;height:10px;}
+  ::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:9999px;}
+  ::-webkit-scrollbar-thumb:hover{background:#94a3b8;}
+
+  /* Sticky chapter nav side dots */
+  .sidedots{position:fixed;right:14px;top:50%;transform:translateY(-50%);display:none;flex-direction:column;gap:10px;z-index:40;}
+  @media (min-width:1100px){ .sidedots{display:flex;} }
+  .sidedots a{width:10px;height:10px;border-radius:9999px;background:#cbd5e1;transition:all .2s;}
+  .sidedots a:hover, .sidedots a.active{background:#f59e0b;transform:scale(1.4);}
+
+  .grid-bg{
+    background-image:
+      linear-gradient(rgba(15,23,42,.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(15,23,42,.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+</style>
+</head>
+
+<body>
+
+<!-- Animated background -->
+<div class="bg-aurora">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+</div>
+
+<!-- Side dots nav -->
+<nav class="sidedots" aria-label="Section dots">
+  <a href="#top" title="Top"></a>
+  <a href="#chapters" title="Chapters"></a>
+  <a href="#dataset" title="Dataset"></a>
+  <a href="#charts" title="Charts"></a>
+  <a href="#power-query" title="Power Query"></a>
+  <a href="#service" title="Service"></a>
+  <a href="#dax" title="DAX"></a>
+  <a href="#trainer" title="Trainer"></a>
+  <a href="#interview" title="Interview"></a>
+  <a href="#contact" title="Contact"></a>
+</nav>
+
+<!-- HEADER -->
+<header class="sticky top-0 z-50 glass border-b border-white/60">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 h-16 flex items-center justify-between">
+    <a href="#top" class="flex items-center gap-2 font-extrabold text-ink-900">
+      <div class="w-9 h-9 rounded-xl gradient-bg grid place-items-center text-white shadow-lg shadow-brand-500/30">
+        <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+      </div>
+      <span class="text-lg">PowerBI <span class="gradient-text">Mastery</span></span>
+    </a>
+    <nav class="hidden md:flex items-center gap-1 text-[13px] font-medium">
+      <a href="#chapters" class="px-3 py-2 rounded-lg text-ink-600 hover:text-ink-900 hover:bg-ink-50">Chapters</a>
+      <a href="#charts" class="px-3 py-2 rounded-lg text-ink-600 hover:text-ink-900 hover:bg-ink-50">Charts</a>
+      <a href="#power-query" class="px-3 py-2 rounded-lg text-ink-600 hover:text-ink-900 hover:bg-ink-50">Power Query</a>
+      <a href="#dax" class="px-3 py-2 rounded-lg text-ink-600 hover:text-ink-900 hover:bg-ink-50">DAX</a>
+      <a href="#interview" class="px-3 py-2 rounded-lg text-ink-600 hover:text-ink-900 hover:bg-ink-50">Interview Q&A</a>
+      <a href="#contact" class="btn btn-primary py-2 px-4 ml-2">Contact <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+    </nav>
+    <button id="menuBtn" class="md:hidden p-2 rounded-lg hover:bg-ink-100" aria-label="Menu">
+      <i data-lucide="menu" class="w-6 h-6"></i>
+    </button>
+  </div>
+  <div id="mobileMenu" class="hidden md:hidden border-t border-ink-100 bg-white">
+    <div class="px-4 py-2 grid text-sm">
+      <a href="#chapters" class="py-2.5 border-b border-ink-100">Chapters</a>
+      <a href="#dataset" class="py-2.5 border-b border-ink-100">Dataset</a>
+      <a href="#charts" class="py-2.5 border-b border-ink-100">Charts</a>
+      <a href="#power-query" class="py-2.5 border-b border-ink-100">Power Query</a>
+      <a href="#service" class="py-2.5 border-b border-ink-100">Power BI Service</a>
+      <a href="#dax" class="py-2.5 border-b border-ink-100">DAX</a>
+      <a href="#trainer" class="py-2.5 border-b border-ink-100">Trainer</a>
+      <a href="#interview" class="py-2.5 border-b border-ink-100">Interview Q&A</a>
+      <a href="#contact" class="py-2.5">Contact</a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="top" class="relative overflow-hidden grid-bg">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 pt-14 pb-20 sm:pt-20 sm:pb-28 text-center">
+    <div class="chip shimmer mx-auto mb-5 animate-fade-in"><i data-lucide="sparkles" class="w-3 h-3"></i> Basic → Advanced • 100% Practical</div>
+
+    <h1 class="text-4xl sm:text-6xl md:text-7xl font-black tracking-tight leading-[1.02] animate-fade-up">
+      Master <span class="gradient-text">Power BI</span><br />
+      from Zero to Dashboard Hero
+    </h1>
+    <p class="mt-5 text-base sm:text-lg text-ink-600 max-w-2xl mx-auto animate-fade-up" style="animation-delay:.1s">
+      A complete, English-medium course covering <b class="text-ink-900">Power Query (ETL)</b>, <b class="text-ink-900">DAX formulas with parameters</b>, <b class="text-ink-900">every chart type</b> with real <b class="text-ink-900">SalesData</b> examples, plus <b class="text-ink-900">50+ interview Q&A</b>.
+    </p>
+
+    <div class="mt-8 flex flex-wrap items-center justify-center gap-3 animate-fade-up" style="animation-delay:.2s">
+      <a href="#chapters" class="btn btn-primary"><i data-lucide="play-circle" class="w-5 h-5"></i> Start Learning</a>
+      <a href="#interview" class="btn btn-ghost"><i data-lucide="award" class="w-5 h-5"></i> 50+ Interview Q&A</a>
+      <a href="https://wa.me/919753528324" target="_blank" class="btn btn-ghost"><i data-lucide="message-circle" class="w-5 h-5"></i> WhatsApp Trainer</a>
+    </div>
+
+    <!-- Floating chart cards -->
+    <div class="mt-14 relative h-72 sm:h-80 hidden sm:block">
+      <div class="absolute left-1/2 -translate-x-1/2 top-0 w-72 card p-4 animate-float">
+        <div class="text-xs text-ink-500 mb-1">Monthly Sales Trend</div>
+        <svg viewBox="0 0 200 70" class="w-full h-20">
+          <defs><linearGradient id="g1" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#f59e0b" stop-opacity=".5"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/></linearGradient></defs>
+          <path d="M0,50 L20,40 L40,45 L60,30 L80,32 L100,20 L120,28 L140,15 L160,22 L180,10 L200,18 L200,70 L0,70 Z" fill="url(#g1)"/>
+          <path d="M0,50 L20,40 L40,45 L60,30 L80,32 L100,20 L120,28 L140,15 L160,22 L180,10 L200,18" fill="none" stroke="#f59e0b" stroke-width="2"/>
+        </svg>
+      </div>
+      <div class="absolute left-4 sm:left-16 top-20 w-56 card p-4 animate-float-slow">
+        <div class="text-xs text-ink-500 mb-1">Sales by Region</div>
+        <div class="flex items-end gap-2 h-16">
+          <div class="flex-1 bg-blue2-500 rounded-t" style="height:80%"></div>
+          <div class="flex-1 bg-violet2-500 rounded-t" style="height:55%"></div>
+          <div class="flex-1 bg-pink2-500 rounded-t" style="height:70%"></div>
+          <div class="flex-1 bg-green2-500 rounded-t" style="height:40%"></div>
+        </div>
+      </div>
+      <div class="absolute right-4 sm:right-16 top-20 w-56 card p-4 animate-float" style="animation-delay:1.5s">
+        <div class="text-xs text-ink-500 mb-1">Payment Mode</div>
+        <div class="flex items-center gap-3">
+          <svg viewBox="0 0 36 36" class="w-16 h-16 -rotate-90">
+            <circle cx="18" cy="18" r="15.9" fill="none" stroke="#fde68a" stroke-width="5"/>
+            <circle cx="18" cy="18" r="15.9" fill="none" stroke="#f59e0b" stroke-width="5" stroke-dasharray="65 100"/>
+            <circle cx="18" cy="18" r="15.9" fill="none" stroke="#ec4899" stroke-width="5" stroke-dasharray="20 100" stroke-dashoffset="-65"/>
+          </svg>
+          <div class="text-[11px] text-ink-600">
+            <div class="flex items-center gap-1"><span class="w-2 h-2 bg-brand-500 rounded-full"></span>Card 65%</div>
+            <div class="flex items-center gap-1"><span class="w-2 h-2 bg-pink2-500 rounded-full"></span>Online 20%</div>
+            <div class="flex items-center gap-1"><span class="w-2 h-2 bg-brand-100 rounded-full"></span>Cash 15%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stat strip -->
+    <div class="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-4xl mx-auto">
+      <div class="card p-4 animate-scale-in"><i data-lucide="bar-chart-3" class="w-5 h-5 text-brand-500 mx-auto"></i><div class="text-2xl sm:text-3xl font-extrabold mt-1">19+</div><div class="text-xs text-ink-500">Chart Types</div></div>
+      <div class="card p-4 animate-scale-in" style="animation-delay:.1s"><i data-lucide="workflow" class="w-5 h-5 text-blue2-500 mx-auto"></i><div class="text-2xl sm:text-3xl font-extrabold mt-1">20+</div><div class="text-xs text-ink-500">Power Query Steps</div></div>
+      <div class="card p-4 animate-scale-in" style="animation-delay:.2s"><i data-lucide="function-square" class="w-5 h-5 text-pink2-500 mx-auto"></i><div class="text-2xl sm:text-3xl font-extrabold mt-1">30+</div><div class="text-xs text-ink-500">DAX Formulas</div></div>
+      <div class="card p-4 animate-scale-in" style="animation-delay:.3s"><i data-lucide="award" class="w-5 h-5 text-violet2-500 mx-auto"></i><div class="text-2xl sm:text-3xl font-extrabold mt-1">55+</div><div class="text-xs text-ink-500">Interview Q&A</div></div>
+    </div>
+  </div>
+
+  <!-- Marquee -->
+  <div class="border-y border-ink-100 bg-white/60 py-3 overflow-hidden">
+    <div class="marquee text-ink-500 text-sm font-medium whitespace-nowrap">
+      <span class="flex items-center gap-2"><i data-lucide="zap" class="w-4 h-4 text-brand-500"></i> ETL with Power Query</span>
+      <span class="flex items-center gap-2"><i data-lucide="function-square" class="w-4 h-4 text-pink2-500"></i> CALCULATE & FILTER</span>
+      <span class="flex items-center gap-2"><i data-lucide="layers" class="w-4 h-4 text-violet2-500"></i> Star Schema Modeling</span>
+      <span class="flex items-center gap-2"><i data-lucide="bar-chart-3" class="w-4 h-4 text-blue2-500"></i> 19+ Visual Types</span>
+      <span class="flex items-center gap-2"><i data-lucide="cloud" class="w-4 h-4 text-green2-500"></i> Power BI Service</span>
+      <span class="flex items-center gap-2"><i data-lucide="shield" class="w-4 h-4 text-brand-500"></i> Row-Level Security</span>
+      <span class="flex items-center gap-2"><i data-lucide="trending-up" class="w-4 h-4 text-pink2-500"></i> Time Intelligence</span>
+      <!-- duplicate for seamless loop -->
+      <span class="flex items-center gap-2"><i data-lucide="zap" class="w-4 h-4 text-brand-500"></i> ETL with Power Query</span>
+      <span class="flex items-center gap-2"><i data-lucide="function-square" class="w-4 h-4 text-pink2-500"></i> CALCULATE & FILTER</span>
+      <span class="flex items-center gap-2"><i data-lucide="layers" class="w-4 h-4 text-violet2-500"></i> Star Schema Modeling</span>
+      <span class="flex items-center gap-2"><i data-lucide="bar-chart-3" class="w-4 h-4 text-blue2-500"></i> 19+ Visual Types</span>
+      <span class="flex items-center gap-2"><i data-lucide="cloud" class="w-4 h-4 text-green2-500"></i> Power BI Service</span>
+      <span class="flex items-center gap-2"><i data-lucide="shield" class="w-4 h-4 text-brand-500"></i> Row-Level Security</span>
+      <span class="flex items-center gap-2"><i data-lucide="trending-up" class="w-4 h-4 text-pink2-500"></i> Time Intelligence</span>
+    </div>
+  </div>
+</section>
+
+<!-- CHAPTERS -->
+<section id="chapters" class="py-20 sm:py-24">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6">
+    <div class="reveal text-center">
+      <span class="chip"><i data-lucide="book-open" class="w-3 h-3"></i> Course Outline</span>
+      <h2 class="mt-3 text-3xl sm:text-5xl font-black tracking-tight">Six Chapters. Full Mastery.</h2>
+      <p class="mt-3 text-ink-600 max-w-2xl mx-auto">A structured journey from understanding the tool to building enterprise-grade dashboards and acing the interview.</p>
+    </div>
+    <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <a href="#dataset" class="reveal card p-6">
+        <div class="flex items-start gap-4">
+          <div class="step-dot text-base w-12 h-12 shrink-0">01</div>
+          <div>
+            <div class="text-xs font-bold text-brand-600">FOUNDATION</div>
+            <h3 class="font-bold text-lg mt-0.5">Introduction & Dataset</h3>
+            <p class="text-sm text-ink-600 mt-1.5">What Power BI is, its three pillars, ecosystem, and our real <b>SalesData</b> (100 rows × 26 columns) used throughout the course.</p>
+          </div>
+        </div>
+      </a>
+      <a href="#charts" class="reveal card p-6">
+        <div class="flex items-start gap-4">
+          <div class="step-dot text-base w-12 h-12 shrink-0">02</div>
+          <div>
+            <div class="text-xs font-bold text-blue2-600">VISUALIZATION</div>
+            <h3 class="font-bold text-lg mt-0.5">Power BI Charts</h3>
+            <p class="text-sm text-ink-600 mt-1.5">19+ visuals — Line, Bar, Pie, Donut, Treemap, KPI, Card, Map, Filled Map, Scatter, Waterfall, Matrix, Funnel, Gauge, and more.</p>
+          </div>
+        </div>
+      </a>
+      <a href="#power-query" class="reveal card p-6">
+        <div class="flex items-start gap-4">
+          <div class="step-dot text-base w-12 h-12 shrink-0">03</div>
+          <div>
+            <div class="text-xs font-bold text-green2-600">ETL</div>
+            <h3 class="font-bold text-lg mt-0.5">Power Query Editor</h3>
+            <p class="text-sm text-ink-600 mt-1.5">Connect, clean, shape — 20+ transformations: add/remove columns, merge, append, pivot, unpivot, custom columns, M language.</p>
+          </div>
+        </div>
+      </a>
+      <a href="#service" class="reveal card p-6">
+        <div class="flex items-start gap-4">
+          <div class="step-dot text-base w-12 h-12 shrink-0">04</div>
+          <div>
+            <div class="text-xs font-bold text-violet2-600">CLOUD</div>
+            <h3 class="font-bold text-lg mt-0.5">Power BI Service</h3>
+            <p class="text-sm text-ink-600 mt-1.5">Workspaces, Apps, Dataflows, Gateways, RLS, scheduled refresh, and sharing best practices.</p>
+          </div>
+        </div>
+      </a>
+      <a href="#dax" class="reveal card p-6">
+        <div class="flex items-start gap-4">
+          <div class="step-dot text-base w-12 h-12 shrink-0">05</div>
+          <div>
+            <div class="text-xs font-bold text-pink2-600">DAX</div>
+            <h3 class="font-bold text-lg mt-0.5">DAX Deep Dive</h3>
+            <p class="text-sm text-ink-600 mt-1.5">Calculated columns, measures, calculated tables, CALCULATE, FILTER, iterators (SUMX), Time Intelligence — with every parameter explained.</p>
+          </div>
+        </div>
+      </a>
+      <a href="#interview" class="reveal card p-6">
+        <div class="flex items-start gap-4">
+          <div class="step-dot text-base w-12 h-12 shrink-0">06</div>
+          <div>
+            <div class="text-xs font-bold text-brand-600">CAREER</div>
+            <h3 class="font-bold text-lg mt-0.5">Interview Preparation</h3>
+            <p class="text-sm text-ink-600 mt-1.5">55+ frequently asked interview questions with crisp, real-world answers. Searchable and categorized.</p>
+          </div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- DATASET -->
+<section id="dataset" class="py-20 sm:py-24 bg-white border-y border-ink-100">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6">
+    <div class="reveal text-center">
+      <span class="chip"><i data-lucide="database" class="w-3 h-3"></i> Sample Dataset</span>
+      <h2 class="mt-3 text-3xl sm:text-5xl font-black tracking-tight">Meet <span class="gradient-text">SalesData</span></h2>
+      <p class="mt-3 text-ink-600 max-w-2xl mx-auto">A real-world retail dataset of <b>100 orders × 26 columns</b>. Every example in this course uses these exact columns so you can practice instantly.</p>
+    </div>
+
+    <!-- Column type legend -->
+    <div class="mt-10 grid sm:grid-cols-3 gap-3 max-w-4xl mx-auto reveal">
+      <div class="card p-4 flex items-start gap-3 border-l-4 border-l-blue2-500"><i data-lucide="type" class="w-5 h-5 text-blue2-500 mt-0.5"></i><div><div class="font-bold text-sm">Text / Category</div><div class="text-xs text-ink-500">Used in axis, legend, slicer. e.g. Region, Category</div></div></div>
+      <div class="card p-4 flex items-start gap-3 border-l-4 border-l-green2-500"><i data-lucide="hash" class="w-5 h-5 text-green2-500 mt-0.5"></i><div><div class="font-bold text-sm">Number</div><div class="text-xs text-ink-500">Used as Values / Measures. e.g. SalesAmount, Profit</div></div></div>
+      <div class="card p-4 flex items-start gap-3 border-l-4 border-l-pink2-500"><i data-lucide="calendar" class="w-5 h-5 text-pink2-500 mt-0.5"></i><div><div class="font-bold text-sm">Date</div><div class="text-xs text-ink-500">Used in time-trend X-axis. e.g. OrderDate</div></div></div>
+    </div>
+
+    <!-- Column grid -->
+    <div id="columnGrid" class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+
+    <!-- Real life mapping -->
+    <div class="mt-12 reveal card p-6">
+      <div class="flex items-start gap-3">
+        <i data-lucide="lightbulb" class="w-5 h-5 text-brand-500 mt-0.5"></i>
+        <div>
+          <div class="font-bold">Real-world parallel</div>
+          <p class="text-sm text-ink-600 mt-1">Think of this as the order log from any e-commerce store (Amazon, Flipkart, Walmart). Each row = one order placed by a customer with the product, payment, shipping and rating attached. This is the kind of dataset every data analyst works with daily.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHARTS -->
+<section id="charts" class="py-20 sm:py-24">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6">
+    <div class="reveal text-center">
+      <span class="chip"><i data-lucide="bar-chart-3" class="w-3 h-3"></i> Chapter 2 • Visualization</span>
+      <h2 class="mt-3 text-3xl sm:text-5xl font-black tracking-tight">Every Chart, Explained</h2>
+      <p class="mt-3 text-ink-600 max-w-2xl mx-auto">When to use it, what goes on each axis, a SalesData example, real-world parallel, and a pro tip. Hover any card to see it lift.</p>
+    </div>
+
+    <!-- Axis rule cheat-sheet -->
+    <div class="mt-10 reveal card p-6 bg-gradient-to-br from-brand-50 to-pink-50 border-brand-200">
+      <div class="font-bold mb-3 flex items-center gap-2"><i data-lucide="sparkles" class="w-4 h-4 text-brand-600"></i>Axis Rule of Thumb</div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm">
+        <div><b>Column (vertical bar):</b> X = category (string), Y = number.</div>
+        <div><b>Bar (horizontal):</b> Y = category (long names), X = number.</div>
+        <div><b>Line / Area:</b> X = continuous (date or number), Y = number.</div>
+        <div><b>Pie / Donut / Funnel:</b> 1 category + 1 positive numeric measure.</div>
+        <div><b>Treemap:</b> Hierarchical categories + size measure.</div>
+        <div><b>Scatter:</b> Two numerics on X and Y, optional size & legend.</div>
+      </div>
+    </div>
+
+    <div id="chartsGrid" class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+  </div>
+</section>
+
+<!-- POWER QUERY -->
+<section id="power-query" class="py-20 sm:py-24 bg-white border-y border-ink-100">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6">
+    <div class="reveal text-center">
+      <span class="chip"><i data-lucide="workflow" class="w-3 h-3"></i> Chapter 3 • ETL</span>
+      <h2 class="mt-3 text-3xl sm:text-5xl font-black tracking-tight">Power Query Editor</h2>
+      <p class="mt-3 text-ink-600 max-w-3xl mx-auto">ETL stands for <b>Extract, Transform, Load</b>. Power Query is where you clean, shape and combine data <i>before</i> it reaches the data model. Every click is recorded as a step in the <b>M language</b> — fully editable, fully replayable on refresh.</p>
+    </div>
+
+    <!-- ETL diagram -->
+    <div class="mt-10 reveal card p-6 sm:p-8">
+      <div class="grid sm:grid-cols-3 gap-5 items-center">
+        <div class="text-center">
+          <div class="w-16 h-16 mx-auto rounded-2xl bg-blue2-500/10 grid place-items-center"><i data-lucide="database" class="w-7 h-7 text-blue2-600"></i></div>
+          <div class="mt-3 font-bold">1. Extract</div>
+          <div class="text-xs text-ink-500 mt-1">Excel, CSV, SQL Server, Web, API, SharePoint, Folder, Azure — 100+ connectors.</div>
+        </div>
+        <div class="text-center relative">
+          <div class="w-16 h-16 mx-auto rounded-2xl bg-brand-500/10 grid place-items-center animate-pulse-soft"><i data-lucide="wand-2" class="w-7 h-7 text-brand-600"></i></div>
+          <div class="mt-3 font-bold">2. Transform</div>
+          <div class="text-xs text-ink-500 mt-1">Remove nulls, fix types, merge tables, add custom columns, unpivot, group by…</div>
+        </div>
+        <div class="text-center">
+          <div class="w-16 h-16 mx-auto rounded-2xl bg-green2-500/10 grid place-items-center"><i data-lucide="zap" class="w-7 h-7 text-green2-600"></i></div>
+          <div class="mt-3 font-bold">3. Load</div>
+          <div class="text-xs text-ink-500 mt-1">Send the clean tables into the data model for DAX & visuals.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Steps grid -->
+    <div id="pqGrid" class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+
+    <!-- Code examples -->
+    <div class="mt-10 grid lg:grid-cols-2 gap-5">
+      <div class="reveal card p-5">
+        <div class="font-bold mb-2 flex items-center gap-2"><i data-lucide="plus" class="w-4 h-4 text-brand-600"></i>Example 1 — Add Custom Column (M)</div>
+        <p class="text-sm text-ink-600 mb-3">Add a <b>ProfitMargin</b> column from existing Profit & SalesAmount.</p>
+<pre class="code"><span class="cm">// Add Column → Custom Column</span>
+= <span class="fn">Table.AddColumn</span>(
+    PreviousStep,
+    <span class="str">"ProfitMargin"</span>,
+    <span class="kw">each</span> [Profit] / [SalesAmount],
+    <span class="kw">type</span> number
+  )</pre>
+      </div>
+      <div class="reveal card p-5">
+        <div class="font-bold mb-2 flex items-center gap-2"><i data-lucide="git-merge" class="w-4 h-4 text-blue2-600"></i>Example 2 — Merge (SQL JOIN)</div>
+        <p class="text-sm text-ink-600 mb-3">Join <b>SalesData</b> with a <b>CustomerMaster</b> table on CustomerID.</p>
+<pre class="code">Home → Merge Queries → <span class="kw">as New</span>
+Left  : SalesData[CustomerID]
+Right : CustomerMaster[CustomerID]
+Join  : <span class="str">Left Outer</span>
+Expand: CustomerCity, JoiningDate, LifetimeValue</pre>
+      </div>
+      <div class="reveal card p-5">
+        <div class="font-bold mb-2 flex items-center gap-2"><i data-lucide="git-fork" class="w-4 h-4 text-pink2-600"></i>Example 3 — Conditional Column</div>
+        <p class="text-sm text-ink-600 mb-3">Bucket each order into a value tier without writing code.</p>
+<pre class="code"><span class="cm">// Add Column → Conditional Column</span>
+<span class="kw">if</span> [SalesAmount] &gt; 5000 <span class="kw">then</span> <span class="str">"Platinum"</span>
+<span class="kw">else if</span> [SalesAmount] &gt; 2000 <span class="kw">then</span> <span class="str">"Gold"</span>
+<span class="kw">else if</span> [SalesAmount] &gt; 500 <span class="kw">then</span> <span class="str">"Silver"</span>
+<span class="kw">else</span> <span class="str">"Bronze"</span></pre>
+      </div>
+      <div class="reveal card p-5">
+        <div class="font-bold mb-2 flex items-center gap-2"><i data-lucide="rotate-3d" class="w-4 h-4 text-violet2-600"></i>Example 4 — Unpivot (wide → long)</div>
+        <p class="text-sm text-ink-600 mb-3">Excel sheet with Jan/Feb/Mar/Apr columns? Unpivot makes it DAX-friendly.</p>
+<pre class="code">Select Jan, Feb, Mar, Apr columns
+→ Transform → Unpivot Columns
+
+Result:
+Month   | Value
+--------+------
+Jan     |  1200
+Feb     |  1500
+Mar     |  1800</pre>
+      </div>
+    </div>
+
+    <!-- Real life pipeline -->
+    <div class="mt-10 reveal card p-6">
+      <div class="font-bold mb-4 flex items-center gap-2"><i data-lucide="git-branch" class="w-4 h-4 text-green2-600"></i>Real-world ETL pipeline (12 monthly Excel files)</div>
+      <ol class="grid sm:grid-cols-2 gap-3 text-sm">
+        <li class="flex gap-3"><span class="step-dot">1</span><div><b>Get Data → Folder</b> — point to the folder containing all 12 files.</div></li>
+        <li class="flex gap-3"><span class="step-dot">2</span><div><b>Combine & Transform</b> — Power Query auto-appends all sheets.</div></li>
+        <li class="flex gap-3"><span class="step-dot">3</span><div><b>Promote first row as headers</b>, remove blank rows.</div></li>
+        <li class="flex gap-3"><span class="step-dot">4</span><div><b>Change data types</b> (Date, Number, Text) — critical for DAX.</div></li>
+        <li class="flex gap-3"><span class="step-dot">5</span><div><b>Add custom columns</b> Year, Month, Quarter from OrderDate.</div></li>
+        <li class="flex gap-3"><span class="step-dot">6</span><div><b>Merge with Customer master</b> on CustomerID.</div></li>
+        <li class="flex gap-3"><span class="step-dot">7</span><div><b>Remove unused columns</b> — model size shrinks dramatically.</div></li>
+        <li class="flex gap-3"><span class="step-dot">8</span><div><b>Close & Apply</b> → DAX-ready model loaded.</div></li>
+      </ol>
+    </div>
+
+    <!-- PQ vs DAX -->
+    <div class="mt-6 reveal card p-6 bg-gradient-to-br from-blue-50 to-violet-50 border-blue-200">
+      <div class="font-bold mb-2 flex items-center gap-2"><i data-lucide="git-compare-arrows" class="w-4 h-4 text-blue2-600"></i>Power Query vs DAX — when to use which</div>
+      <div class="grid sm:grid-cols-2 gap-4 text-sm">
+        <div><b class="text-ink-900">Power Query (build-time):</b> reshape data, clean nulls, merge tables, build static columns like Year/Month, derive a key, fix data types.</div>
+        <div><b class="text-ink-900">DAX (run-time):</b> dynamic aggregations, KPIs, ratios, ranks, time-intelligence, RLS filters, anything that responds to slicers.</div>
+      </div>
+      <div class="mt-3 text-sm text-brand-700 font-semibold">Golden rule: push as much work as possible to Power Query — your model stays lean and your DAX stays fast.</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICE -->
+<section id="service" class="py-20 sm:py-24">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6">
+    <div class="reveal text-center">
+      <span class="chip"><i data-lucide="cloud" class="w-3 h-3"></i> Chapter 4 • Cloud</span>
+      <h2 class="mt-3 text-3xl sm:text-5xl font-black tracking-tight">Power BI Service</h2>
+      <p class="mt-3 text-ink-600 max-w-2xl mx-auto">After you build a report in Desktop, you <b>Publish</b> it to the Power BI Service (app.powerbi.com) — that is where sharing, refreshing and securing happens.</p>
+    </div>
+    <div id="serviceGrid" class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+  </div>
+</section>
+
+<!-- DAX -->
+<section id="dax" class="py-20 sm:py-24 bg-white border-y border-ink-100">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6">
+    <div class="reveal text-center">
+      <span class="chip"><i data-lucide="function-square" class="w-3 h-3"></i> Chapter 5 • DAX</span>
+      <h2 class="mt-3 text-3xl sm:text-5xl font-black tracking-tight">DAX — Data Analysis Expressions</h2>
+      <p class="mt-3 text-ink-600 max-w-3xl mx-auto">DAX is Excel-like formula language designed for tables. Three creation targets — <b>Calculated Column</b>, <b>Measure</b>, <b>Calculated Table</b> — each with its own use case.</p>
+    </div>
+
+    <!-- 3 creation types -->
+    <div class="mt-10 grid sm:grid-cols-3 gap-4 reveal">
+      <div class="card p-5 border-l-4 border-l-blue2-500">
+        <i data-lucide="plus" class="w-5 h-5 text-blue2-600"></i>
+        <h3 class="font-bold mt-2">New Calculated Column</h3>
+        <p class="text-sm text-ink-600 mt-1.5"><b>Row context</b>, evaluated per row and stored in the table (uses RAM).</p>
+        <div class="text-xs text-ink-500 mt-2"><b>Use when:</b> the value belongs to a row (FullName, Year, Profit Margin per row).</div>
+      </div>
+      <div class="card p-5 border-l-4 border-l-brand-500">
+        <i data-lucide="sigma" class="w-5 h-5 text-brand-600"></i>
+        <h3 class="font-bold mt-2">New Measure</h3>
+        <p class="text-sm text-ink-600 mt-1.5"><b>Filter context</b>, calculated on the fly based on slicers/visuals. Lightning fast.</p>
+        <div class="text-xs text-ink-500 mt-2"><b>Use when:</b> aggregating (SUM, AVERAGE, %, ratios, time intelligence).</div>
+      </div>
+      <div class="card p-5 border-l-4 border-l-pink2-500">
+        <i data-lucide="table" class="w-5 h-5 text-pink2-600"></i>
+        <h3 class="font-bold mt-2">New Calculated Table</h3>
+        <p class="text-sm text-ink-600 mt-1.5">Returns a brand new table — TOPN, SUMMARIZE, FILTER, CROSSJOIN.</p>
+        <div class="text-xs text-ink-500 mt-2"><b>Use when:</b> building Date tables, Top-N customer lists, dim tables.</div>
+      </div>
+    </div>
+
+    <!-- Tabs + formulas -->
+    <div class="mt-10 reveal">
+      <div class="flex flex-wrap gap-2 mb-5" id="daxTabs">
+        <button class="tab-btn active" data-tab="All">All</button>
+        <button class="tab-btn" data-tab="Calculated Column">Calculated Columns</button>
+        <button class="tab-btn" data-tab="Measure">Measures</button>
+        <button class="tab-btn" data-tab="Quick Measure">Quick Measures</button>
+        <button class="tab-btn" data-tab="Calculated Table">Calculated Tables</button>
+      </div>
+      <div id="daxGrid" class="grid lg:grid-cols-2 gap-4"></div>
+    </div>
+
+    <!-- SUMX deep dive -->
+    <div class="mt-10 reveal card p-6">
+      <div class="font-bold flex items-center gap-2"><i data-lucide="microscope" class="w-4 h-4 text-pink2-600"></i>Deep Dive — SUMX (an iterator)</div>
+      <p class="text-sm text-ink-600 mt-2">SUMX takes <b>two parameters</b>: a table and an expression. It walks every row, evaluates the expression in row-context, then sums the results.</p>
+<pre class="code mt-3">Total Revenue =
+<span class="fn">SUMX</span>(
+    SalesData,                                  <span class="cm">// param 1: table to iterate</span>
+    SalesData[Quantity] * SalesData[SalesAmount] <span class="cm">// param 2: expression per row</span>
+)</pre>
+      <p class="text-sm text-ink-600 mt-3">Why not <span class="kbd">SUM</span>? Because SUM cannot multiply two columns together; it only sums a single column. The same iterator pattern exists as <span class="kbd">AVERAGEX</span>, <span class="kbd">COUNTX</span>, <span class="kbd">MINX</span>, <span class="kbd">MAXX</span>, <span class="kbd">RANKX</span>.</p>
+    </div>
+
+    <!-- CALCULATE deep dive -->
+    <div class="mt-6 reveal card p-6 bg-gradient-to-br from-pink-50 to-violet-50 border-pink-200">
+      <div class="font-bold flex items-center gap-2"><i data-lucide="filter" class="w-4 h-4 text-pink2-600"></i>Deep Dive — CALCULATE (the heart of DAX)</div>
+      <p class="text-sm text-ink-600 mt-2">CALCULATE evaluates an expression in a <b>modified filter context</b>. Signature: <span class="kbd">CALCULATE(expression, filter1, filter2, …)</span>.</p>
+<pre class="code mt-3">Online Sales =
+<span class="fn">CALCULATE</span>(
+    [Total Sales],                            <span class="cm">// what to compute</span>
+    SalesData[SalesChannel] = <span class="str">"Online"</span>      <span class="cm">// filter override</span>
+)
+
+Sales Excl Returns =
+<span class="fn">CALCULATE</span>(
+    [Total Sales],
+    <span class="fn">FILTER</span>(SalesData, SalesData[ReturnRequested] = <span class="kw">FALSE</span>())
+)</pre>
+    </div>
+
+    <!-- Common DAX -->
+    <div class="mt-6 reveal card p-6">
+      <div class="font-bold flex items-center gap-2 mb-3"><i data-lucide="book" class="w-4 h-4 text-brand-600"></i>Common DAX Functions — Quick Reference</div>
+      <div id="commonDax" class="grid sm:grid-cols-2 gap-x-6 gap-y-2 text-sm"></div>
+    </div>
+  </div>
+</section>
+
+<!-- TRAINER -->
+<section id="trainer" class="py-20 sm:py-24">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6">
+    <div class="reveal text-center">
+      <span class="chip"><i data-lucide="graduation-cap" class="w-3 h-3"></i> Your Trainer</span>
+      <h2 class="mt-3 text-3xl sm:text-5xl font-black tracking-tight">Learn from an Industry Expert</h2>
+    </div>
+    <div class="mt-10 reveal card p-6 sm:p-10 max-w-5xl mx-auto">
+      <div class="flex flex-col md:flex-row items-center gap-8">
+        <div class="relative shrink-0">
+          <div class="absolute -inset-3 gradient-bg rounded-full opacity-40 blur-xl animate-pulse-soft"></div>
+          <div class="relative w-32 h-32 sm:w-36 sm:h-36 rounded-full gradient-bg grid place-items-center text-white text-4xl font-black shadow-2xl">PB</div>
+        </div>
+        <div class="text-center md:text-left flex-1">
+          <h3 class="text-2xl font-bold">Ram Sir </h3>
+          <div class="text-sm text-ink-500">2+ years experience • 500+ students trained • 50+ live corporate dashboards</div>
+          <p class="mt-3 text-ink-700 text-sm sm:text-base">Ram sir who learned analytics on real corporate data and now teaches it the same way. Concepts are explained in plain English with real datasets, live demos, and 1-on-1 doubt support over WhatsApp. Every student gets a project portfolio and a completion certificate.</p>
+          <div class="mt-4 flex flex-wrap gap-2 justify-center md:justify-start">
+            <span class="chip"><i data-lucide="phone" class="w-3 h-3"></i>+91 97535 28324</span>
+            <span class="chip"><i data-lucide="message-circle" class="w-3 h-3"></i>WhatsApp Support</span>
+            <span class="chip"><i data-lucide="award" class="w-3 h-3"></i>Certificate</span>
+            <span class="chip"><i data-lucide="users" class="w-3 h-3"></i>500+ Students</span>
+            <span class="chip"><i data-lucide="briefcase" class="w-3 h-3"></i>Job Assistance</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTERVIEW -->
+<section id="interview" class="py-20 sm:py-24 bg-white border-y border-ink-100">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6">
+    <div class="reveal text-center">
+      <span class="chip"><i data-lucide="award" class="w-3 h-3"></i> Chapter 6 • Career</span>
+      <h2 class="mt-3 text-3xl sm:text-5xl font-black tracking-tight">55+ Interview Questions</h2>
+      <p class="mt-3 text-ink-600 max-w-2xl mx-auto">Real questions asked at MNCs and startups. Click any question to reveal a concise, interview-ready answer. Use the search to find anything fast.</p>
+    </div>
+    <div class="mt-8 max-w-2xl mx-auto reveal">
+      <div class="relative">
+        <i data-lucide="search" class="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 text-ink-400"></i>
+        <input id="qaSearch" placeholder="Search question (e.g. CALCULATE, RLS, Star Schema)…"
+               class="w-full pl-11 pr-4 py-3 rounded-xl border border-ink-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-400 focus:border-brand-400" />
+      </div>
+    </div>
+    <div id="qaGrid" class="mt-8 grid md:grid-cols-2 gap-3"></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="py-20 sm:py-24">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6">
+    <div class="reveal text-center">
+      <span class="chip"><i data-lucide="message-square" class="w-3 h-3"></i> Get in touch</span>
+      <h2 class="mt-3 text-3xl sm:text-5xl font-black tracking-tight">Send a Message / Query</h2>
+      <p class="mt-3 text-ink-600 max-w-2xl mx-auto">Have a doubt? Want course details? WhatsApp the trainer directly or use the form below.</p>
+    </div>
+    <div class="mt-10 grid md:grid-cols-2 gap-5 max-w-5xl mx-auto">
+      <form id="contactForm" class="card p-6 space-y-4 reveal">
+        <div>
+          <label class="text-xs font-semibold">Name</label>
+          <input name="name" required class="mt-1 w-full rounded-lg border border-ink-200 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400" placeholder="Your full name"/>
+        </div>
+        <div>
+          <label class="text-xs font-semibold">Email</label>
+          <input name="email" type="email" required class="mt-1 w-full rounded-lg border border-ink-200 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400" placeholder="you@email.com"/>
+        </div>
+        <div>
+          <label class="text-xs font-semibold">Phone (optional)</label>
+          <input name="phone" class="mt-1 w-full rounded-lg border border-ink-200 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400" placeholder="+91 …"/>
+        </div>
+        <div>
+          <label class="text-xs font-semibold">Your Message</label>
+          <textarea name="msg" required rows="4" class="mt-1 w-full rounded-lg border border-ink-200 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400" placeholder="Tell me about your goal — Power Query / DAX / dashboard / interview prep…"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary w-full justify-center">
+          <i data-lucide="send" class="w-4 h-4"></i> Send via WhatsApp
+        </button>
+        <p id="formNote" class="text-xs text-green2-600 hidden">WhatsApp opened with your message — just hit send.</p>
+      </form>
+
+      <div class="card p-6 reveal space-y-3">
+        <div class="font-bold">Direct Contact</div>
+        <a href="tel:9753528324" class="flex items-center gap-3 p-3.5 rounded-xl border border-ink-100 hover:border-brand-300 hover:bg-brand-50 transition">
+          <div class="w-10 h-10 rounded-xl bg-green2-500/10 grid place-items-center"><i data-lucide="phone" class="w-5 h-5 text-green2-600"></i></div>
+          <div><div class="text-xs text-ink-500">Call</div><div class="font-bold">+91 97535 28324</div></div>
+        </a>
+        <a href="https://wa.me/919753528324" target="_blank" class="flex items-center gap-3 p-3.5 rounded-xl border border-ink-100 hover:border-brand-300 hover:bg-brand-50 transition">
+          <div class="w-10 h-10 rounded-xl bg-green2-500/10 grid place-items-center"><i data-lucide="message-circle" class="w-5 h-5 text-green2-600"></i></div>
+          <div><div class="text-xs text-ink-500">WhatsApp</div><div class="font-bold">Chat instantly</div></div>
+        </a>
+        <a href="mailto:trainer@powerbi-mastery.com" class="flex items-center gap-3 p-3.5 rounded-xl border border-ink-100 hover:border-brand-300 hover:bg-brand-50 transition">
+          <div class="w-10 h-10 rounded-xl bg-blue2-500/10 grid place-items-center"><i data-lucide="mail" class="w-5 h-5 text-blue2-600"></i></div>
+          <div><div class="text-xs text-ink-500">Email</div><div class="font-bold">ramsirdevix@gmail.com</div></div>
+        </a>
+        <div class="pt-3 border-t border-ink-100 text-xs text-ink-500">Average response time: <span class="text-ink-900 font-bold">under 12 hours</span></div>
+        <div class="rounded-xl p-4 bg-gradient-to-br from-brand-50 to-pink-50 border border-brand-200 text-sm">
+          <b>Bonus:</b> Every enrolled student gets the full SalesData workbook + PBIX starter file + lifetime WhatsApp support.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-ink-950 text-ink-300 mt-0">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 py-12 grid sm:grid-cols-4 gap-8 text-sm">
+    <div class="sm:col-span-2">
+      <div class="flex items-center gap-2 font-extrabold text-white text-lg">
+        <div class="w-9 h-9 rounded-xl gradient-bg grid place-items-center"><i data-lucide="bar-chart-3" class="w-5 h-5 text-white"></i></div>
+        PowerBI Mastery
+      </div>
+      <p class="mt-3 max-w-md">A complete Power BI course covering Power Query, DAX and every chart with real data. Built for analysts, students and career switchers.</p>
+      <div class="mt-4 flex gap-2">
+        <a href="https://wa.me/919753528324" class="w-9 h-9 rounded-lg bg-white/10 hover:bg-brand-500 grid place-items-center transition"><i data-lucide="message-circle" class="w-4 h-4"></i></a>
+        <a href="tel:9753528324" class="w-9 h-9 rounded-lg bg-white/10 hover:bg-brand-500 grid place-items-center transition"><i data-lucide="phone" class="w-4 h-4"></i></a>
+        <a href="mailto:ramsirdevix@gmail.com" class="w-9 h-9 rounded-lg bg-white/10 hover:bg-brand-500 grid place-items-center transition"><i data-lucide="mail" class="w-4 h-4"></i></a>
+      </div>
+    </div>
+    <div>
+      <div class="font-bold text-white mb-3">Course</div>
+      <ul class="space-y-2">
+        <li><a href="#chapters" class="hover:text-brand-300">Chapters</a></li>
+        <li><a href="#dataset" class="hover:text-brand-300">Sample Dataset</a></li>
+        <li><a href="#charts" class="hover:text-brand-300">All Charts</a></li>
+        <li><a href="#power-query" class="hover:text-brand-300">Power Query</a></li>
+        <li><a href="#dax" class="hover:text-brand-300">DAX Formulas</a></li>
+        <li><a href="#interview" class="hover:text-brand-300">Interview Q&A</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="font-bold text-white mb-3">Contact</div>
+      <ul class="space-y-2">
+        <li class="flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4"></i>+91 97535 28324</li>
+        <li class="flex items-center gap-2"><i data-lucide="message-circle" class="w-4 h-4"></i>WhatsApp support</li>
+        <li class="flex items-center gap-2"><i data-lucide="graduation-cap" class="w-4 h-4"></i>Lifetime access</li>
+        <li class="flex items-center gap-2"><i data-lucide="award" class="w-4 h-4"></i>Certificate included</li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-white/10 py-4 text-center text-xs text-ink-400">
+    © <span id="yr"></span> PowerBI Mastery. Built with ❤️ for data learners.
+  </div>
+</footer>
+
+<!-- ===================== DATA + LOGIC ===================== -->
+<script>
+const COLS = [
+ ["OrderID","Text","hash","ORD1000 — unique order identifier"],
+ ["OrderDate","Date","calendar","2024-11-03 — when the order was placed"],
+ ["CustomerID","Text","user","CUST858 — links to customer master"],
+ ["CustomerName","Text","user","Patrick Sanchez"],
+ ["CustomerSegment","Category","layers","Home Office / Consumer / Corporate"],
+ ["ProductID","Text","hash","PROD189"],
+ ["ProductName","Text","package","Chair, Laptop, Pen…"],
+ ["ProductCategory","Category","layers","Office Supplies / Electronics / Furniture"],
+ ["ProductSubCategory","Category","layers","Paper, Laptops, Accessories"],
+ ["SalesAmount","Number","sigma","1630.20 (₹) — gross revenue per order"],
+ ["Quantity","Number","hash","5 units sold"],
+ ["Discount","Number","percent","27.91 — discount value applied"],
+ ["Profit","Number","trending-up","0.29 (can be negative)"],
+ ["Cost","Number","hash","320.40 — cost of goods sold"],
+ ["Region","Category","map","North / South / East / West"],
+ ["Country","Category","globe","India / USA / UK"],
+ ["City","Category","map-pin","Lake Joyside"],
+ ["PostalCode","Text","hash","11896"],
+ ["ShippingDate","Date","calendar","2024-11-05"],
+ ["DeliveryTimeDays","Number","truck","2 days from order to delivery"],
+ ["DeliveryStatus","Category","truck","Delivered / Delayed / Returned"],
+ ["PaymentMode","Category","credit-card","Credit Card / Cash / Online"],
+ ["SalesChannel","Category","share-2","Online / Offline"],
+ ["Salesperson","Text","user","Amanda Davis"],
+ ["CustomerRating","Number 1–5","star","4 — rating given by customer"],
+ ["ReturnRequested","Boolean","check-circle-2","TRUE / FALSE"],
+];
+
+const CHARTS = [
+ {n:"Column Chart (vertical bar)", c:"blue2", i:"bar-chart-3",
+  use:"Compare a numeric value across distinct categories.",
+  axis:"X = category (text), Y = number. Example: X = ProductCategory, Y = SUM(SalesAmount).",
+  ex:"Total Sales by Product Category — instantly shows which category dominates.",
+  real:"Quarterly revenue by department, monthly app downloads by OS.",
+  tip:"Sort bars descending — easier to read at a glance."},
+ {n:"Bar Chart (horizontal)", c:"blue2", i:"bar-chart-horizontal",
+  use:"Same as column, but better when category names are long.",
+  axis:"Y = category, X = number. Example: Y = CustomerName, X = SUM(SalesAmount).",
+  ex:"Top 10 customers by revenue — long names fit comfortably.",
+  real:"Country rankings, top product reviews.",
+  tip:"Limit to top 10–15; long bars without scrolling look messy."},
+ {n:"Line Chart", c:"green2", i:"line-chart",
+  use:"Show a trend over a continuous axis — almost always time.",
+  axis:"X = continuous (OrderDate, Month, Year). Y = numeric measure.",
+  ex:"Monthly Sales Trend 2023 vs 2024 (two lines, color = Year).",
+  real:"Stock price, website traffic, app DAU over months.",
+  tip:"Never use a line chart for a non-ordered category like Region."},
+ {n:"Area Chart", c:"green2", i:"activity",
+  use:"Line chart with filled volume below — emphasizes magnitude.",
+  axis:"X = date, Y = number. Stacked area shows composition over time.",
+  ex:"Stacked area: monthly sales split by Category.",
+  real:"YouTube watch-time by content type, electricity load curves.",
+  tip:"More than 3 series becomes unreadable — switch to small multiples."},
+ {n:"Pie Chart", c:"pink2", i:"pie-chart",
+  use:"Show parts of a whole — max 5 slices.",
+  axis:"Legend = category. Values = positive numeric.",
+  ex:"Share of revenue by PaymentMode (Card vs Online vs Cash).",
+  real:"Market share of phone brands, budget allocation.",
+  tip:"Do not use with negative values like Profit (can be -ve)."},
+ {n:"Donut Chart", c:"pink2", i:"pie-chart",
+  use:"Same as pie — but the hole lets you put a KPI in the center.",
+  axis:"Legend = category. Values = positive numeric.",
+  ex:"Online vs Offline revenue with Grand Total in the center.",
+  real:"Fitness app rings, daily goal completion.",
+  tip:"Center label is gold — use for total or top category."},
+ {n:"Funnel Chart", c:"brand", i:"filter",
+  use:"Show conversion drop across ordered stages.",
+  axis:"Category = stage. Values = count or amount.",
+  ex:"Order Funnel: Placed → Shipped → Delivered → Returned (count of OrderID).",
+  real:"Sales pipeline: Leads → Qualified → Demo → Won.",
+  tip:"Add conversion % between stages as data labels."},
+ {n:"Treemap", c:"green2", i:"grid-3x3",
+  use:"Hierarchical part-to-whole using nested rectangles.",
+  axis:"Group = ProductCategory → ProductSubCategory. Values = SUM(SalesAmount).",
+  ex:"Sales heatmap by Category → SubCategory.",
+  real:"Disk space visualizer, stock market sectors.",
+  tip:"Great when you have too many categories for a pie chart."},
+ {n:"KPI Visual", c:"brand", i:"gauge",
+  use:"Show one metric against a target with a trend line.",
+  axis:"Indicator = measure. Trend axis = date. Target = goal value.",
+  ex:"Current Month Sales vs Last Month — green if improving.",
+  real:"Sales-target tracker on an executive dashboard.",
+  tip:"Trend axis is mandatory — without it, use a Card instead."},
+ {n:"Card / Multi-row Card", c:"blue2", i:"square",
+  use:"Highlight a single big number — at-a-glance metric.",
+  axis:"Field = measure (Total Sales, Avg Rating).",
+  ex:"Top row of a dashboard: Total Sales | Total Profit | Orders | Customers.",
+  real:"Bank account balance, today's revenue widget.",
+  tip:"Use 4–6 cards across the top of every dashboard."},
+ {n:"Table", c:"blue2", i:"table",
+  use:"Show raw rows in a familiar list format.",
+  axis:"Columns = any fields.",
+  ex:"Recent 20 orders: OrderID, Customer, Date, Amount, Status.",
+  real:"Bank statement, transaction history.",
+  tip:"Add conditional formatting (data bars) to numeric columns."},
+ {n:"Matrix", c:"green2", i:"grid-3x3",
+  use:"Pivot-table-style cross-tab with drill-down.",
+  axis:"Rows = Region. Columns = Category. Values = SUM(SalesAmount).",
+  ex:"Region × Category matrix with subtotals and grand total.",
+  real:"Excel PivotTable replacement, financial statements.",
+  tip:"Enable subtotals on rows AND columns for executive views."},
+ {n:"Map (Bubble)", c:"blue2", i:"map",
+  use:"Geographic data — bubble size = measure.",
+  axis:"Location = City/Country. Size = SalesAmount.",
+  ex:"City-wise bubble map of sales.",
+  real:"Uber demand heatmap, COVID case clusters.",
+  tip:"Use a Country column or Lat/Long — never rely on city alone."},
+ {n:"Filled Map (Choropleth)", c:"green2", i:"map",
+  use:"Color a region by metric intensity.",
+  axis:"Location = Country/State. Color saturation = measure.",
+  ex:"Country-wise Profit % — darker = higher.",
+  real:"Election results, GDP heatmap, unemployment rate.",
+  tip:"Bing Maps integration must be enabled in admin portal."},
+ {n:"Scatter Plot", c:"pink2", i:"scatter-chart",
+  use:"Correlation / relationship between two numeric variables.",
+  axis:"X = Discount, Y = Profit, Size = Quantity, Legend = Category.",
+  ex:"Discount vs Profit — does more discount really mean loss?",
+  real:"Height vs Weight, marketing spend vs revenue.",
+  tip:"Outliers jump out immediately — great for anomaly detection."},
+ {n:"Waterfall Chart", c:"brand", i:"trending-up",
+  use:"Visualize how an initial value flows to a final value step-by-step.",
+  axis:"Category = months or stages. Y = change.",
+  ex:"Monthly Profit change Jan → Dec — green = up, red = down.",
+  real:"Income statement breakdown, cash flow analysis.",
+  tip:"A final 'Total' bar is auto-added — never hide it."},
+ {n:"Slicer", c:"blue2", i:"sliders-horizontal",
+  use:"Friendly filter control for the user.",
+  axis:"Field = Region, OrderDate, Category…",
+  ex:"Region slicer — clicking 'North' filters every visual instantly.",
+  real:"Flight booking date pickers, e-commerce filters.",
+  tip:"Sync slicers across pages from View → Sync slicers."},
+ {n:"Stacked / 100% Bar", c:"green2", i:"bar-chart-3",
+  use:"Show total AND composition in one chart.",
+  axis:"X = Region, Y = Sales, Legend = Category.",
+  ex:"Region-wise total sales stacked by Category.",
+  real:"Survey breakdowns, demographic composition.",
+  tip:"100%-stacked compares ratios; regular stacked shows magnitude."},
+ {n:"Combo Chart (Line + Column)", c:"pink2", i:"chart-no-axes-column",
+  use:"Two metrics with different scales in a single visual.",
+  axis:"X = Month. Bar-Y = Sales. Line-Y2 = Profit %.",
+  ex:"Revenue (bars) and Profit % (line) trending together.",
+  real:"Revenue vs growth rate, traffic vs conversion %.",
+  tip:"Always label both Y axes clearly to avoid confusion."},
+ {n:"Gauge", c:"brand", i:"gauge",
+  use:"Single value against a min–max range.",
+  axis:"Value = measure. Target = goal.",
+  ex:"Achievement vs Sales target.",
+  real:"Speedometer, project completion %.",
+  tip:"Use sparingly — one gauge per dashboard is enough."},
+];
+
+const PQ = [
+ ["Get Data","database","100+ connectors — Excel, CSV, SQL Server, Web, API, Folder, SharePoint, Azure."],
+ ["Use First Row as Header","arrow-up-to-line","Promote your first data row to column headers."],
+ ["Remove Top / Bottom Rows","trash","Strip away report header rows, blank footer rows."],
+ ["Remove Duplicates","copy-x","Right-click column → Remove Duplicates. Critical for keys."],
+ ["Remove Errors","alert-triangle","Drop rows that errored out during transformations."],
+ ["Remove Columns","trash-2","Drop columns you don't need — model size drops dramatically."],
+ ["Choose Columns","list-checks","Whitelist approach — easier than removing one by one."],
+ ["Change Data Type","shuffle","Text → Number, Text → Date. Wrong type = broken DAX."],
+ ["Add Custom Column","plus","Write M formula: = [SalesAmount] - [Cost]."],
+ ["Add Conditional Column","git-fork","UI-based if/then/else without writing M code."],
+ ["Add Column from Examples","wand-2","Type 1–2 example outputs; Power Query learns the pattern."],
+ ["Replace Values","replace","null → 0, 'N/A' → blank. Cleans inconsistent entries."],
+ ["Split Column","split","Split FullName → First and Last by space, comma, etc."],
+ ["Merge Columns","combine","Concatenate FirstName + LastName → FullName."],
+ ["Trim / Clean / Format","eraser","Strip extra spaces, hidden characters, change case."],
+ ["Merge Queries (JOIN)","git-merge","SQL JOIN in a UI — Inner / Left / Right / Full / Anti."],
+ ["Append Queries (UNION)","layers","Stack multiple tables/files into one."],
+ ["Group By","layers-2","Power Query level aggregations (Sum, Count) before load."],
+ ["Pivot / Unpivot Columns","rotate-3d","Wide ↔ long reshape. Unpivot makes data DAX-friendly."],
+ ["Fill Down / Up","arrow-down","Carry forward sparse parent values (merged cell scenarios)."],
+ ["Date Functions","calendar","Date.Year, Date.MonthName, Date.AddDays — derive parts."],
+ ["Parameters","sliders-horizontal","Reusable file paths, filter values, environment switches."],
+ ["Reference / Duplicate","copy","Build derived queries without breaking the source."],
+ ["Close & Apply","zap","Push all transformations into the data model."],
+];
+
+const SERVICE = [
+ ["Workspaces","cloud","Logical containers for reports & datasets. Personal vs shared."],
+ ["Publish & Apps","share-2","Desktop → Service → Workspace → packaged App for end users."],
+ ["Datasets vs Reports vs Dashboards","layers","Dataset = data model. Report = pages of visuals. Dashboard = pinned tiles."],
+ ["Gateways","plug","Bridge between on-prem SQL/Excel and the cloud Service."],
+ ["Dataflows","workflow","Power Query in the cloud — reusable across multiple reports."],
+ ["Datamarts","database","No-code self-service SQL data warehouse inside the Service."],
+ ["Scheduled Refresh","timer","Daily/hourly auto-refresh — Pro license required."],
+ ["Incremental Refresh","refresh-cw","Refresh only changed data — huge speedup for big tables."],
+ ["Row-Level Security","shield","Define DAX role filters so each user sees only their data."],
+ ["Sharing & Subscriptions","mail","Share directly, embed in Teams, email PDF subscriptions."],
+ ["Licenses","credit-card","Free • Pro • Premium Per User • Premium Capacity."],
+ ["Mobile App","smartphone","View dashboards on phone with touch-friendly layout."],
+];
+
+const DAX = [
+ // Calculated Columns
+ ["Calculated Column","TotalRevenue","TotalRevenue = Quantity * SalesAmount","Row-context multiplication — evaluated for every row."],
+ ["Calculated Column","NetProfit","NetProfit = SalesAmount - Cost","Simple subtraction in row context."],
+ ["Calculated Column","DiscountRate","DiscountRate = DIVIDE(Discount, SalesAmount, 0)","DIVIDE(numerator, denominator, alternateResult) — safe division."],
+ ["Calculated Column","IsHighValueOrder",'IsHighValueOrder = IF(SalesAmount > 1000, "High", "Low")',"IF(logicalTest, trueResult, falseResult)."],
+ ["Calculated Column","OrderMonth",'OrderMonth = FORMAT(OrderDate, "MMMM")',"FORMAT(value, formatString) — convert date/number to text."],
+ ["Calculated Column","OrderQuarter",'OrderQuarter = "Q" & FORMAT(OrderDate, "Q")',"Ampersand & is string concatenation in DAX."],
+ ["Calculated Column","Year","Year = YEAR(OrderDate)","YEAR(date) returns the integer year part."],
+ ["Calculated Column","IsLateDelivery","IsLateDelivery = IF(DeliveryTimeDays > 5, TRUE(), FALSE())","Boolean output — use TRUE()/FALSE() not strings."],
+ ["Calculated Column","CustomerTier",'CustomerTier = SWITCH(TRUE(),\n    SalesAmount >= 5000, "Platinum",\n    SalesAmount >= 2000, "Gold",\n    SalesAmount >= 500,  "Silver",\n    "Bronze")',"SWITCH(TRUE(), condition, result, …, default) replaces nested IFs."],
+ ["Calculated Column","FullCustomer",'FullCustomer = SalesData[CustomerName] & " (" & SalesData[CustomerSegment] & ")"',"Concatenation for cleaner labels in visuals."],
+
+ // Measures
+ ["Measure","Total Sales","Total Sales = SUM(SalesData[SalesAmount])","SUM(column) — aggregation under the current filter context."],
+ ["Measure","Total Profit","Total Profit = SUM(SalesData[Profit])","Identical pattern for any sumable measure."],
+ ["Measure","Avg Discount","Avg Discount = AVERAGE(SalesData[Discount])","AVERAGE(column)."],
+ ["Measure","Profit %","Profit % = DIVIDE([Total Profit], [Total Sales], 0)","Reference other measures with [Measure] (no table prefix)."],
+ ["Measure","Unique Customers","Unique Customers = DISTINCTCOUNT(SalesData[CustomerID])","Counts unique values in the column."],
+ ["Measure","Total Orders","Total Orders = COUNTROWS(SalesData)","COUNTROWS(table) — count rows after filters."],
+ ["Measure","High Value Orders","HVO = CALCULATE(COUNTROWS(SalesData), SalesData[SalesAmount] > 1000)","CALCULATE(expr, filter1, filter2, …) — modify filter context."],
+ ["Measure","Online Sales %",'Online % = DIVIDE(\n    CALCULATE([Total Sales], SalesData[SalesChannel] = "Online"),\n    [Total Sales])',"Nested CALCULATE then DIVIDE."],
+ ["Measure","Return Rate %","Return Rate = DIVIDE(\n    CALCULATE(COUNTROWS(SalesData), SalesData[ReturnRequested] = TRUE()),\n    COUNTROWS(SalesData))","Counts boolean TRUE rows over total."],
+ ["Measure","Avg Delivery Time","Avg Delivery = AVERAGE(SalesData[DeliveryTimeDays])","Numeric average — easy to KPI."],
+
+ // Quick Measures
+ ["Quick Measure","Running Total","Running Sales = CALCULATE(\n    [Total Sales],\n    FILTER(\n        ALLSELECTED(SalesData[OrderDate]),\n        SalesData[OrderDate] <= MAX(SalesData[OrderDate])))","FILTER(table, condition); ALLSELECTED keeps visual-level filters."],
+ ["Quick Measure","Sales Ranking","Sales Rank = RANKX(ALL(SalesData[ProductName]), [Total Sales])","RANKX(table, expression, [value], [order], [ties])."],
+ ["Quick Measure","YoY Growth %","YoY % =\nVAR Cur  = [Total Sales]\nVAR Prev = CALCULATE([Total Sales], SAMEPERIODLASTYEAR('Date'[Date]))\nRETURN DIVIDE(Cur - Prev, Prev)","VAR / RETURN improves performance and readability."],
+ ["Quick Measure","% of Grand Total","Sales % = DIVIDE([Total Sales], CALCULATE([Total Sales], ALL(SalesData)))","ALL() removes all filters so denominator is the grand total."],
+ ["Quick Measure","Moving Avg 3M","Moving Avg = AVERAGEX(\n    DATESINPERIOD('Date'[Date], MAX('Date'[Date]), -3, MONTH),\n    [Total Sales])","Time intelligence with DATESINPERIOD."],
+
+ // Calculated Tables
+ ["Calculated Table","TopCustomers",'TopCustomers =\nTOPN(10,\n    SUMMARIZE(SalesData, [CustomerName], "Sales", [Total Sales]),\n    [Sales], DESC)',"TOPN(n, table, orderByExpr, order)."],
+ ["Calculated Table","SalesByRegion",'SalesByRegion =\nSUMMARIZE(SalesData, [Region], "Sales", [Total Sales])',"SUMMARIZE(table, groupBy…, name, expression)."],
+ ["Calculated Table","ReturnedOrders","ReturnedOrders = FILTER(SalesData, SalesData[ReturnRequested] = TRUE())","FILTER returns a virtual or stored table."],
+ ["Calculated Table","DateTable","DateTable = CALENDAR(DATE(2023,1,1), DATE(2025,12,31))","Creates a continuous date table — needed for time intelligence."],
+ ["Calculated Table","ProductsSold",'ProductsSold = VALUES(SalesData[ProductName])',"VALUES returns the unique values column."],
+];
+
+const COMMON = [
+ ["SUM(col)","Sum of all values in a column"],
+ ["AVERAGE(col)","Arithmetic mean"],
+ ["MIN(col) / MAX(col)","Smallest / largest value"],
+ ["COUNT(col) / COUNTA(col)","Numeric count / any non-blank count"],
+ ["COUNTROWS(table)","Row count of a table"],
+ ["DISTINCTCOUNT(col)","Unique value count"],
+ ["DIVIDE(a, b, alt)","Safe division — returns alt if b = 0"],
+ ["IF(test, t, f)","Conditional"],
+ ["SWITCH(TRUE(), c1, r1, …, def)","Multiple-condition replacement for nested IF"],
+ ["CALCULATE(expr, f1, f2)","Modify filter context — the heart of DAX"],
+ ["FILTER(table, condition)","Row-by-row filter, returns a table"],
+ ["ALL(col / table)","Remove all filters"],
+ ["ALLSELECTED(col)","Keep only filters from visuals"],
+ ["ALLEXCEPT(table, col1, …)","Remove all filters except listed columns"],
+ ["RELATED(col)","Pull value across many-to-one relationship"],
+ ["RELATEDTABLE(t)","Get related rows in one-to-many direction"],
+ ["RANKX(table, expr)","Rank rows by an expression"],
+ ["TOPN(n, table, expr)","Take top N rows"],
+ ["SUMX / AVERAGEX / COUNTX","Row-iterating aggregations"],
+ ["FORMAT(value, fmt)","Convert number/date to formatted text"],
+ ["YEAR / MONTH / DAY / WEEKDAY","Extract parts of a date"],
+ ["DATEDIFF(d1, d2, unit)","Difference between two dates"],
+ ["SAMEPERIODLASTYEAR(dates)","Time intelligence shift"],
+ ["TOTALYTD / TOTALMTD / TOTALQTD","Cumulative period totals"],
+ ["VAR x = … RETURN …","Declare a variable for readability/performance"],
+ ["USERELATIONSHIP(c1, c2)","Activate an inactive relationship inside CALCULATE"],
+];
+
+const QA = [
+ ["What is Power BI?","Microsoft's Business Intelligence platform to connect data, transform it, build a model, and create interactive visualizations and dashboards."],
+ ["What are the three pillars of Power BI?","Power Query (ETL), the Data Model + DAX (calculations), and the Visualization layer (reports & dashboards)."],
+ ["Power BI Desktop vs Service vs Mobile?","Desktop = free Windows app for building reports. Service = web (app.powerbi.com) for sharing, refresh, security. Mobile = touch-optimized viewer."],
+ ["What is Power Query?","The Get & Transform engine. It connects to 100+ sources and uses the M language to perform ETL before data hits the model."],
+ ["Difference between M language and DAX?","M runs at load-time and reshapes data. DAX runs at query-time on the loaded model to calculate aggregations and measures."],
+ ["What is ETL?","Extract data from sources, Transform (clean/shape) it, and Load it into a destination — here, the Power BI data model."],
+ ["Calculated Column vs Measure?","Column = row context, stored in table (uses RAM). Measure = filter context, computed on the fly (fast, light)."],
+ ["When to choose a Measure over a Column?","Any aggregation (SUM, AVG, %, ratios, time intelligence) — use a measure. Static per-row values (FullName, Year, ProfitMargin) — use a column."],
+ ["What is CALCULATE?","CALCULATE evaluates an expression in a modified filter context. It's the most powerful DAX function."],
+ ["FILTER vs CALCULATE?","FILTER returns a table. CALCULATE returns a scalar value evaluated under the filters you supply (a FILTER table can be one of those filters)."],
+ ["ALL vs ALLSELECTED vs ALLEXCEPT?","ALL removes every filter from the column/table. ALLSELECTED keeps filters coming from outside the visual. ALLEXCEPT removes all filters except the columns you list."],
+ ["What are iterator functions?","X-suffixed functions like SUMX, AVERAGEX, COUNTX, RANKX. They iterate row-by-row over a table evaluating an expression in row context."],
+ ["SUM vs SUMX?","SUM aggregates a single column. SUMX(table, expression) multiplies/computes per row first, then sums."],
+ ["What is Row Context?","The current row a calculated column or X-iterator is evaluating."],
+ ["What is Filter Context?","The set of filters (slicers, page filters, visual filters) under which a measure evaluates."],
+ ["What is Context Transition?","When CALCULATE converts the current row context into an equivalent filter context."],
+ ["What is a Star Schema?","One Fact table surrounded by Dimension tables — the recommended modeling approach in Power BI."],
+ ["What is a Snowflake Schema?","Dimensions are further normalized into sub-dimensions — slower and not recommended for Power BI."],
+ ["Fact vs Dimension table?","Fact = numeric measures + foreign keys (Sales). Dimension = descriptive attributes (Product, Customer, Date)."],
+ ["What relationship types exist?","One-to-Many (most common), One-to-One, Many-to-Many. Cross-filter direction: Single or Both."],
+ ["Active vs Inactive relationship?","Only one active relationship per pair of tables. Activate the inactive one via USERELATIONSHIP() inside CALCULATE."],
+ ["Import vs DirectQuery vs Dual mode?","Import = data is loaded into Power BI (fastest). DirectQuery = live queries to the source. Dual = both behaviors used by the optimizer."],
+ ["What is DAX?","Data Analysis Expressions — Excel-like formula language for tabular models."],
+ ["What is a Slicer?","A visual filter UI (dropdown, list, date range) that lets users filter every other visual on the page."],
+ ["What is Drill-through?","Right-click a data point to navigate to a dedicated page that shows details for that entity."],
+ ["What is a Bookmark?","A saved snapshot of a page's state (filters, selections, visual visibility). Often assigned to buttons for nav or storytelling."],
+ ["What is a Tooltip page?","A custom mini-page that appears on hover, instead of the default tooltip."],
+ ["What is the Power BI Gateway?","A bridge between on-premises data sources and the cloud Service for refresh and DirectQuery."],
+ ["Dataflow vs Dataset?","Dataflow = Power Query in the cloud (reusable ETL). Dataset = the actual data model with relationships and DAX."],
+ ["Workspace vs App?","Workspace = developer area. App = packaged, polished version of a workspace distributed to end users."],
+ ["What is Row-Level Security (RLS)?","Filters that restrict data rows per user. Example: a regional manager only sees their region's data."],
+ ["Why use VAR in DAX?","Improves readability and performance — same expression isn't recomputed multiple times."],
+ ["DIVIDE vs / operator?","DIVIDE handles divide-by-zero gracefully (returns 0 or your alternate). The / operator returns #DIV/0! or BLANK."],
+ ["What is SUMMARIZE?","Group-by + aggregate, returns a calculated table grouped by columns."],
+ ["What is SUMMARIZECOLUMNS?","Modern, faster SUMMARIZE — used internally by Power BI visuals."],
+ ["Time Intelligence examples?","TOTALYTD, SAMEPERIODLASTYEAR, DATEADD, PARALLELPERIOD, DATESINPERIOD — all require a marked Date table."],
+ ["Why build a Date table?","Time intelligence functions need a continuous date column to walk through — even dates with no sales."],
+ ["CALENDAR vs CALENDARAUTO?","CALENDAR(start,end) gives a manual range. CALENDARAUTO scans your model for the min/max dates."],
+ ["Merge vs Append in Power Query?","Merge = JOIN (adds columns). Append = UNION (adds rows)."],
+ ["Pivot vs Unpivot?","Pivot turns long data into wide. Unpivot turns wide into long — usually what you want for DAX."],
+ ["What is a Parameter in Power Query?","A reusable value — file paths, server names, filter thresholds — easy to switch later."],
+ ["Custom Column vs Conditional Column?","Custom = write an M formula. Conditional = UI-driven if/then/else for non-coders."],
+ ["What fields does a KPI visual need?","Indicator (the measure), Trend axis (date), and Target (goal value or measure)."],
+ ["Why avoid pie charts?","More than 5 slices become unreadable and negative values aren't supported. A sorted bar chart almost always wins."],
+ ["What is a Quick Measure?","Pre-built DAX templates from the UI — running totals, YoY, % of total — generates the formula for you."],
+ ["What are Hierarchies?","Drill-down structures like Year → Quarter → Month → Day, or Country → State → City."],
+ ["Sort By Another Column — why?","To sort 'January, February, March' chronologically instead of alphabetically — sort the Month text column by Month Number."],
+ ["What is the Performance Analyzer?","A pane (View tab) showing how long each visual takes to render plus the DAX query behind it."],
+ ["What are Aggregations?","Pre-summarized tables (often paired with DirectQuery) to speed up huge models."],
+ ["What is Incremental Refresh?","Refreshes only new/changed partitions instead of the entire dataset — essential for big tables."],
+ ["What is a Composite Model?","A single model that combines Import, DirectQuery, and dual storage modes."],
+ ["Power BI license types?","Free (personal use), Pro (sharing), Premium Per User (PPU), Premium Capacity (enterprise)."],
+ ["Publish to Web vs Share?","Publish to Web creates a public URL (never for sensitive data). Share is secured, role-controlled access."],
+ ["Best practices for big models?","Star schema, remove unused columns, prefer measures over columns, use integer keys, disable auto date/time, use aggregations."],
+ ["What is the difference between TREATAS and USERELATIONSHIP?","USERELATIONSHIP activates an existing inactive relationship; TREATAS applies one table's values as a filter on another column when no relationship exists."],
+ ["Calculated Column impact on file size?","Calculated columns are materialized into the model — they consume RAM/file size. Measures don't."],
+ ["What is the AI Insights pane?","ML-powered features like decomposition tree, key influencers, smart narratives, anomaly detection."],
+ ["Explain the Decomposition Tree visual.","Lets users drill down into a measure across multiple dimensions interactively — AI suggests the next best split."],
+];
+
+/* ===== Renderers ===== */
+function ic(name, cls=""){return `<i data-lucide="${name}" class="${cls}"></i>`}
+
+const colorMap = {blue2:'#3b82f6', brand:'#f59e0b', green2:'#10b981', pink2:'#ec4899', violet2:'#8b5cf6'};
+
+// Columns
+document.getElementById('columnGrid').innerHTML = COLS.map(([n,t,i,ex])=>`
+  <div class="card p-3 flex items-start gap-3 reveal">
+    <div class="w-9 h-9 rounded-lg bg-brand-50 text-brand-600 grid place-items-center shrink-0">${ic(i,'w-4 h-4')}</div>
+    <div class="min-w-0">
+      <div class="flex items-center gap-2 flex-wrap">
+        <span class="font-bold text-sm">${n}</span>
+        <span class="text-[10px] px-2 py-0.5 rounded bg-ink-100 text-ink-600 font-medium">${t}</span>
+      </div>
+      <div class="text-xs text-ink-500 mt-0.5">${ex}</div>
+    </div>
+  </div>
+`).join('');
+
+// Charts
+document.getElementById('chartsGrid').innerHTML = CHARTS.map(c=>`
+  <div class="card p-5 reveal">
+    <div class="flex items-center gap-3">
+      <div class="w-11 h-11 rounded-xl grid place-items-center text-white shadow-md" style="background:${colorMap[c.c]}">${ic(c.i,'w-5 h-5')}</div>
+      <div class="font-bold text-base">${c.n}</div>
+    </div>
+    <div class="mt-4 space-y-2.5 text-[13.5px]">
+      <p><b class="text-ink-900">Use:</b> <span class="text-ink-600">${c.use}</span></p>
+      <p><b class="text-ink-900">Axis:</b> <span class="text-ink-600">${c.axis}</span></p>
+      <p><b class="text-ink-900">Example:</b> <span class="text-ink-600">${c.ex}</span></p>
+      <p><b class="text-ink-900">Real world:</b> <span class="text-ink-600">${c.real}</span></p>
+      <div class="mt-2 rounded-lg bg-brand-50 border border-brand-200 px-3 py-2 text-[12.5px] text-brand-800"><b>💡 Tip:</b> ${c.tip}</div>
+    </div>
+  </div>
+`).join('');
+
+// PQ
+document.getElementById('pqGrid').innerHTML = PQ.map(([t,i,d])=>`
+  <div class="card p-4 reveal">
+    <div class="flex items-start gap-3">
+      <div class="w-9 h-9 rounded-lg bg-green2-500/10 text-green2-600 grid place-items-center shrink-0">${ic(i,'w-4 h-4')}</div>
+      <div><div class="font-bold text-sm">${t}</div><div class="text-[12.5px] text-ink-600 mt-1">${d}</div></div>
+    </div>
+  </div>
+`).join('');
+
+// Service
+document.getElementById('serviceGrid').innerHTML = SERVICE.map(([t,i,d])=>`
+  <div class="card p-5 reveal">
+    <div class="w-10 h-10 rounded-xl bg-violet2-500/10 text-violet2-600 grid place-items-center">${ic(i,'w-5 h-5')}</div>
+    <div class="font-bold mt-3">${t}</div>
+    <div class="text-sm text-ink-600 mt-1">${d}</div>
+  </div>
+`).join('');
+
+// DAX
+function renderDax(filter){
+  const list = filter==='All' ? DAX : DAX.filter(d=>d[0]===filter);
+  const tone = {'Calculated Column':'blue2','Measure':'brand','Quick Measure':'green2','Calculated Table':'pink2'};
+  document.getElementById('daxGrid').innerHTML = list.map(([t,n,f,p])=>`
+    <div class="card p-5 reveal">
+      <div class="flex items-center justify-between flex-wrap gap-2">
+        <div class="font-bold">${n}</div>
+        <span class="text-[10px] px-2 py-0.5 rounded-full text-white" style="background:${colorMap[tone[t]]}">${t}</span>
+      </div>
+      <pre class="code mt-3">${f.replace(/</g,'&lt;')}</pre>
+      <div class="text-[12.5px] text-ink-600 mt-3"><b class="text-ink-900">Parameters / note:</b> ${p}</div>
+    </div>
+  `).join('');
+  if (window.lucide) lucide.createIcons();
+  observeReveal();
+}
+renderDax('All');
+document.querySelectorAll('#daxTabs .tab-btn').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('#daxTabs .tab-btn').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    renderDax(b.dataset.tab);
+  });
+});
+
+// Common DAX
+document.getElementById('commonDax').innerHTML = COMMON.map(([f,d])=>`
+  <div class="flex gap-3 border-b border-ink-100 pb-2">
+    <span class="kbd shrink-0">${f.replace(/</g,'&lt;')}</span>
+    <span class="text-ink-600">${d}</span>
+  </div>
+`).join('');
+
+// QA
+function renderQA(q=''){
+  const f = QA.filter(([a,b])=>(a+b).toLowerCase().includes(q.toLowerCase()));
+  document.getElementById('qaGrid').innerHTML = f.length===0
+    ? `<div class="md:col-span-2 text-center text-ink-500 py-8">No matching question.</div>`
+    : f.map(([q,a],i)=>`
+    <details class="card p-4 reveal">
+      <summary class="flex items-start gap-3">
+        <span class="w-6 h-6 rounded bg-brand-100 text-brand-700 text-[11px] grid place-items-center shrink-0 font-bold">${i+1}</span>
+        <span class="font-semibold text-[14px] flex-1">${q}</span>
+        <i data-lucide="chevron-right" class="w-4 h-4 text-ink-400 chev shrink-0 mt-0.5"></i>
+      </summary>
+      <div class="mt-3 pl-9 text-[13px] text-ink-600 leading-relaxed">${a}</div>
+    </details>`).join('');
+  if (window.lucide) lucide.createIcons();
+  observeReveal();
+}
+renderQA();
+document.getElementById('qaSearch').addEventListener('input',e=>renderQA(e.target.value));
+
+// Contact form -> WhatsApp
+document.getElementById('contactForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const txt = `Hi! I'm ${f.get('name')} (${f.get('email')}${f.get('phone')?', '+f.get('phone'):''}).%0A%0A${encodeURIComponent(f.get('msg'))}`;
+  window.open(`https://wa.me/919753528324?text=${txt}`, '_blank');
+  document.getElementById('formNote').classList.remove('hidden');
+});
+
+// Mobile menu
+document.getElementById('menuBtn').addEventListener('click',()=>document.getElementById('mobileMenu').classList.toggle('hidden'));
+document.querySelectorAll('#mobileMenu a').forEach(a=>a.addEventListener('click',()=>document.getElementById('mobileMenu').classList.add('hidden')));
+
+// Year
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+// Lucide
+if (window.lucide) lucide.createIcons();
+
+// Reveal-on-scroll observer
+function observeReveal(){
+  const els = document.querySelectorAll('.reveal:not(.in)');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:.12});
+  els.forEach(e=>io.observe(e));
+}
+observeReveal();
+
+// Side dots active state
+const dotLinks = document.querySelectorAll('.sidedots a');
+const sections = ['top','chapters','dataset','charts','power-query','service','dax','trainer','interview','contact'].map(id=>document.getElementById(id));
+window.addEventListener('scroll',()=>{
+  const y = window.scrollY + 120;
+  let idx = 0;
+  sections.forEach((s,i)=>{ if(s && s.offsetTop <= y) idx = i; });
+  dotLinks.forEach((a,i)=>a.classList.toggle('active', i===idx));
+});
+</script>
+</body>
+</html>
